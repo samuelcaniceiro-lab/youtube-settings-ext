@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Settings Simplifier",
+  "version": "2.3.0",
+  "description": "Menu de configurações do player com qualidade, velocidade, legendas e áudio em 1 clique, configurável",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Configurações do YouTube Settings Simplifier",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["settings.js", "content.js", "speed-badge.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Settings Simplifier — Configurações</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header>
+    <img src="icon48.png" alt="" width="32" height="32">
+    <div>
+      <h1>YouTube Settings Simplifier</h1>
+      <p class="sub">As mudanças são salvas e aplicadas na hora, inclusive nas abas do YouTube já abertas.</p>
+    </div>
+    <span id="saved" class="saved" aria-live="polite"></span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Painel da engrenagem</h2>
+      <p class="help">O que aparece no 1º clique da engrenagem (vídeos longos) e do ⋮ (Shorts). Use as setas para mudar a ordem.
+        Com tudo desmarcado, a engrenagem abre o menu normal do YouTube.</p>
+      <ul id="sections" class="sections"></ul>
+
+      <div class="sub-block">
+        <span class="lbl">O que o "Resetar" faz</span>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="r-quality"> Qualidade Auto</label>
+          <label class="chk"><input type="checkbox" id="r-speed"> Velocidade 1x</label>
+          <label class="chk"><input type="checkbox" id="r-captions"> Desliga a legenda</label>
+          <label class="chk"><input type="checkbox" id="r-audio"> Áudio preferido</label>
+          <label class="chk"><input type="checkbox" id="r-loop"> Desliga o loop</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Legendas e áudio</h2>
+      <p class="help">Idiomas por código, separados por vírgula, na ordem de preferência: <code>pt</code> Português, <code>en</code> Inglês,
+        <code>es</code> Espanhol… Na faixa de áudio, <code>original</code> é o áudio original do vídeo (o que não é dublado).</p>
+
+      <div class="controls">
+        <div class="row-block">
+          <label class="chk"><input type="checkbox" id="c-filter"> Legendas: listar só estes idiomas</label>
+          <input type="text" id="c-langs" placeholder="pt, en" spellcheck="false">
+          <label class="chk"><input type="checkbox" id="c-center"> Manter a legenda centralizada no rodapé</label>
+          <span class="note">Dentro de cada idioma, a legenda do canal vem antes da automática. Se o vídeo não tiver legenda no 1º idioma, aparece a opção de tradução automática.
+            A legenda automática do YouTube fica deslocada para a esquerda; a centralização corrige isso. Se você arrastar a legenda, ela fica onde você soltou até usar "Redefinir".</span>
+        </div>
+
+        <div class="row-block">
+          <label class="chk"><input type="checkbox" id="a-filter"> Faixa de áudio: listar só estas faixas</label>
+          <input type="text" id="a-priority" placeholder="original, pt, en" spellcheck="false">
+          <label class="chk"><input type="checkbox" id="a-auto"> Escolher automaticamente a faixa preferida ao abrir cada vídeo</label>
+          <span class="note">Evita a dublagem automática do YouTube. Se você trocar a faixa pelo painel, a troca vale até o próximo vídeo.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Indicador de velocidade</h2>
+      <p class="help">O "1x" que fica sobre o vídeo. Clique direito nele avança no ciclo de velocidades.</p>
+
+      <div class="grid">
+        <div class="controls">
+          <div class="row">
+            <span class="lbl">Mostrar em</span>
+            <label class="chk"><input type="checkbox" id="b-long"> Vídeos longos</label>
+            <label class="chk"><input type="checkbox" id="b-shorts"> Shorts</label>
+          </div>
+
+          <div class="row">
+            <span class="lbl">Lado</span>
+            <label class="chk"><input type="radio" name="side" value="right" id="b-right"> Direita</label>
+            <label class="chk"><input type="radio" name="side" value="left" id="b-left"> Esquerda</label>
+          </div>
+
+          <label class="row">
+            <span class="lbl">Altura <output id="o-top"></output></span>
+            <input type="range" id="b-top" min="0" max="100" step="1">
+          </label>
+
+          <label class="row">
+            <span class="lbl">Invisibilidade em repouso <output id="o-inv"></output></span>
+            <input type="range" id="b-inv" min="0" max="100" step="5">
+          </label>
+
+          <label class="row">
+            <span class="lbl">Tamanho <output id="o-size"></output></span>
+            <input type="range" id="b-size" min="12" max="36" step="1">
+          </label>
+
+          <label class="row">
+            <span class="lbl">Ciclo de velocidades</span>
+            <input type="text" id="b-cycle" placeholder="1, 1.5, 2" spellcheck="false">
+            <span class="note" id="cycle-note">Separadas por vírgula, no mínimo duas (ex.: 1, 1.25, 1.5, 2).</span>
+          </label>
+
+          <label class="row">
+            <span class="lbl">Clique esquerdo no indicador</span>
+            <select id="b-left-click">
+              <option value="none">Não faz nada (não pausa o vídeo)</option>
+              <option value="one">Volta para 1x</option>
+              <option value="cycle">Também alterna a velocidade</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="preview-wrap">
+          <span class="lbl">Prévia</span>
+          <div class="preview" id="preview">
+            <div id="yts-speed-badge">1x</div>
+          </div>
+          <span class="note">Passe o mouse ou clique com o direito para testar.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <button id="reset" class="btn">Restaurar padrões</button>
+    </div>
+  </main>
+
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+#yt-simplifier-panel {
+  position: absolute;
+  background: rgba(28, 28, 28, 0.97);
+  border-radius: 10px;
+  padding: 14px 12px 10px;
+  z-index: 99999;
+  min-width: 280px;
+  font-family: "YouTube Noto", Roboto, Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #eee;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+  user-select: none;
+  pointer-events: all;
+}
+
+.yts-cols {
+  display: flex;
+  gap: 8px;
+}
+
+.yts-col {
+  flex: 1;
+}
+
+.yts-col-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #888;
+  margin-bottom: 8px;
+  padding: 0 10px 7px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yts-item {
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #bbb;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+}
+
+.yts-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.yts-item.active {
+  color: #fff;
+  font-weight: 500;
+}
+
+.yts-item.active::before {
+  content: "• ";
+  color: #f03;
+}
+
+.yts-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 10px 0;
+}
+
+.yts-more {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #888;
+  font-size: 13px;
+  transition: background 0.1s, color 0.1s;
+}
+
+.yts-more:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ccc;
+}
+
+.yts-arrow {
+  font-size: 11px;
+}
+
+/* Shorts: painel fixo na janela, abrindo para baixo do botão ⋮ */
+#yt-simplifier-panel.yts-shorts {
+  position: fixed;
+  overflow-y: auto;
+  z-index: 2300;
+}
+
+/* Indicador de velocidade sempre visível (quase invisível) — Shorts e vídeos longos.
+   Posição, tamanho (--yts-size) e opacidade em repouso (--yts-idle) vêm das configurações. */
+#yts-speed-badge {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);  /* centro do indicador exatamente na altura escolhida */
+  z-index: 60;
+  padding: 0.3em 0.6em;
+  border-radius: 0.4em;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font: 600 var(--yts-size, 20px) "YouTube Noto", Roboto, Arial, sans-serif;
+  line-height: 1.2;
+  opacity: var(--yts-idle, 0.25);
+  cursor: pointer;
+  user-select: none;
+  pointer-events: auto;
+  transition: opacity 0.15s;
+}
+
+#yts-speed-badge:hover,
+#yts-speed-badge.yts-flash {
+  opacity: 1;
+}
+
+#yts-speed-badge.yts-flash {
+  animation: yts-flash 1.2s ease-out forwards;
+}
+
+@keyframes yts-flash {
+  0%, 60% { opacity: 1; }
+  100%    { opacity: var(--yts-idle, 0.25); }
+}
+
+/* ── Painel dinâmico: listas longas, ações, interruptor ─────────────────────── */
+
+/* O painel cabe no player: cada lista rola sozinha no espaço que sobra. */
+#yt-simplifier-panel {
+  box-sizing: border-box;  /* max-height/max-width incluem o padding */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-width: calc(100vw - 32px);
+}
+
+#yt-simplifier-panel > * {
+  flex: none;
+}
+
+#yt-simplifier-panel > .yts-cols {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.yts-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.yts-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.yts-list .yts-item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.yts-item.yts-muted {
+  color: #777;
+  cursor: default;
+}
+
+.yts-item.yts-muted:hover {
+  background: none;
+  color: #777;
+}
+
+.yts-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.yts-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #ddd;
+  transition: background 0.1s;
+}
+
+.yts-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.yts-hint {
+  font-size: 12px;
+  color: #888;
+}
+
+.yts-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.15s;
+  flex: none;
+}
+
+.yts-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.yts-switch.on {
+  background: #f03;
+}
+
+.yts-switch.on::after {
+  transform: translateX(14px);
+}
+
+/* Rodapé de coluna (ex.: "Redefinir" nas legendas), com separação sutil */
+.yts-col-sep {
+  flex: none;
+  height: 1px;
+  margin: 6px 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yts-item.yts-sub {
+  flex: none;
+  color: #8a8a8a;
+  font-size: 13px;
+}
+
+.yts-item.yts-sub:hover {
+  color: #fff;
+}
+
+/* Legenda centralizada no rodapé (opção "Manter a legenda centralizada").
+   A legenda automática do YouTube (janela rolante) fica deslocada para a esquerda. */
+html.yts-cap-center .caption-window.ytp-caption-window-bottom {
+  left: 50% !important;
+  margin-left: 0 !important;
+  transform: translateX(-50%) !important;
+  text-align: center !important;
+}
